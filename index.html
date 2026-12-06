@@ -1,177 +1,510 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Questionnaire Port Center Marseille – BTS SAM</title>
+<title>Mohammed Belkadi · Portfolio BTS SAM</title>
+<meta name="description" content="Portfolio de Mohammed Belkadi, étudiant en BTS Support à l'Action Managériale à Marseille, à la recherche d'un stage.">
+<meta name="theme-color" content="#050E1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohammed Belkadi · Portfolio BTS SAM">
+<meta property="og:description" content="Étudiant en BTS SAM à Marseille, à la recherche d'un stage. Projets, parcours et compétences.">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2433;--mut:#5b6678;--bt:#fff;--pri:#1f5fae;--bd:#d5dbe6;--ok:#1d7a46;--okb:#e3f4ea;--ko:#b3261e;--kob:#fbe8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2232;--tx:#e8edf6;--mut:#9aa6ba;--bt:#0b1220;--pri:#6aa6ff;--bd:#2c374d;--ok:#5fd394;--okb:#173326;--ko:#ff8a80;--kob:#3a1d1b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10151f;--card:#1a2232;--tx:#e8edf6;--mut:#9aa6ba;--bt:#0b1220;--pri:#6aa6ff;--bd:#2c374d;--ok:#5fd394;--okb:#173326;--ko:#ff8a80;--kob:#3a1d1b;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --ink:#0D2137;
+  --night:#050E1A;
+  --navy:#0A1B2E;
+  --cobalt:#1553B6;
+  --sky:#8DB4F5;
+  --sun:#F2B632;
+  --ground:#F2F5F7;
+  --line:#D5DEE6;
+  --muted:#33475B;
+  --soft:#B7C6D6;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:1.35rem;margin:8px 0 4px;color:var(--pri)}
-h2{font-size:1.05rem;margin:26px 0 8px;color:var(--pri)}
-.sub{color:var(--mut);font-size:.9rem;margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
-.q{font-weight:600;margin:0 0 10px}.q small{font-weight:400;color:var(--mut)}
-label.o{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}
-label.o input{width:20px;height:20px;flex:none}
-input[type=text],textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:11px 12px}
-textarea{min-height:84px;resize:vertical}
-.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row span{flex:1}.row select,.row input{flex:1}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18px;background:var(--pri);color:var(--bt);width:100%;margin-top:18px;cursor:pointer}
-button.sec{background:transparent;color:var(--pri);border:1px solid var(--pri);margin-top:10px}
-button:disabled{opacity:.65;cursor:default}
-.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.92rem}
-.fb.ok{background:var(--okb);color:var(--ok)}.fb.ko{background:var(--kob);color:var(--ko)}
-.fb.self{background:var(--bg);border:1px dashed var(--bd);color:var(--tx)}
-.fb b{display:block;margin-bottom:2px}
-.score{font-size:2rem;font-weight:700;color:var(--pri);margin:0}
-.bar{height:8px;background:var(--bd);border-radius:6px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);width:0}
+html{scroll-behavior:smooth;scroll-padding-top:8px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--cobalt)}
+a:focus-visible,button:focus-visible,.stage:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.display{font-family:'Space Grotesk',system-ui,sans-serif}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+h2{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+
+/* Animations */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(2.6);opacity:0}}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0deg)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+@keyframes gspin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@keyframes gspinrev{from{transform:rotateY(360deg)}to{transform:rotateY(0deg)}}
+@keyframes sway{from{transform:rotateX(-5deg) rotateZ(-2deg)}to{transform:rotateX(5deg) rotateZ(2deg)}}
+@keyframes twk{from{opacity:.3}to{opacity:1}}
+@keyframes twk2{from{opacity:.6}to{opacity:1}}
+@keyframes drift{to{transform:translate3d(320px,320px,0)}}
+@keyframes drift2{to{transform:translate3d(470px,470px,0)}}
+@keyframes shoot{0%,84%{opacity:0;transform:translate3d(0,0,0) rotate(28deg)}86%{opacity:1}100%{opacity:0;transform:translate3d(380px,200px,0) rotate(28deg)}}
+.rise{animation:rise 640ms cubic-bezier(.23,1,.32,1) backwards}
+.d1{animation-delay:60ms}.d2{animation-delay:130ms}.d3{animation-delay:200ms}.d4{animation-delay:270ms}
+.dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--sun);flex:none}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sun);animation:pulse 2.6s ease-out infinite}
+
+/* Ciel étoilé */
+.space{position:relative;overflow:hidden}
+.space::before,.space::after{content:"";position:absolute;pointer-events:none;background-repeat:repeat}
+.space::before{inset:-320px;background-size:320px 320px;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 140px,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 210px,rgba(220,231,247,.9),transparent),radial-gradient(1px 1px at 280px 110px,#fff,transparent),radial-gradient(1.5px 1.5px at 50px 250px,rgba(242,182,50,.9),transparent),radial-gradient(1px 1px at 190px 290px,rgba(255,255,255,.7),transparent);animation:drift 140s linear infinite}
+.space::after{inset:-470px;background-size:470px 470px;background-image:radial-gradient(1.5px 1.5px at 60px 80px,#fff,transparent),radial-gradient(2px 2px at 210px 170px,rgba(156,192,255,.95),transparent),radial-gradient(1.5px 1.5px at 340px 60px,rgba(255,255,255,.9),transparent),radial-gradient(2px 2px at 120px 330px,rgba(242,182,50,.9),transparent),radial-gradient(1.5px 1.5px at 400px 280px,#fff,transparent),radial-gradient(1.5px 1.5px at 280px 430px,rgba(220,231,247,.9),transparent);animation:drift2 90s linear infinite,twk2 4s ease-in-out infinite alternate}
+.space-in{position:relative;z-index:1}
+.shoot{position:absolute;z-index:0;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;animation:shoot 9s ease-in infinite}
+
+.hero{background:radial-gradient(ellipse 60% 55% at 78% 52%,rgba(21,83,182,.5),rgba(21,83,182,0) 70%),radial-gradient(ellipse 45% 40% at 12% 92%,rgba(242,182,50,.14),rgba(242,182,50,0) 70%),linear-gradient(180deg,var(--night) 0%,var(--navy) 100%);color:#fff}
+.topbar{border-bottom:1px solid rgba(255,255,255,.12)}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:16px}
+.brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.nav-link{display:inline-block;position:relative;color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;transition:color 200ms ease-out}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform 260ms cubic-bezier(.23,1,.32,1)}
+
+.intro{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;padding-top:48px;padding-bottom:56px}
+.intro-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.intro-text .eyebrow{font-size:13px;color:var(--sky)}
+h1{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(44px,9vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:19px;color:#C5D3E2;max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:8px;font-weight:600;text-decoration:none;transition:background-color 200ms ease-out,transform 160ms ease-out}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--sun);color:var(--ink)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+
+/* Galaxie 3D */
+.stage{flex:1 1 340px;min-width:0;position:relative;height:460px;perspective:1000px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;overflow:hidden;border-radius:16px}
+.stage.dragging{cursor:grabbing}
+.pill{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px 8px 14px;font-size:14px;font-weight:600;z-index:2;pointer-events:none}
+.scene,.rig,.sway,.gspin,.gspin-rev,.cube-rig{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.scene{left:50%;top:50%;pointer-events:none}
+.rig{transform:rotateX(-62deg) rotateY(0deg);transition:transform 140ms ease-out}
+.sway{animation:sway 9s ease-in-out infinite alternate}
+.gspin{animation:gspin 80s linear infinite}
+.gspin-rev{animation:gspinrev 130s linear infinite}
+.disc{position:absolute;border-radius:50%;transform:rotateX(90deg)}
+.disc-a{left:-150px;top:-150px;width:300px;height:300px;background:radial-gradient(circle,rgba(21,83,182,.55) 0%,rgba(21,83,182,.22) 45%,rgba(21,83,182,0) 70%)}
+.disc-b{left:-95px;top:-95px;width:190px;height:190px;background:radial-gradient(circle,rgba(242,182,50,.5) 0%,rgba(242,182,50,.12) 50%,rgba(242,182,50,0) 72%)}
+.ring{position:absolute;border-radius:50%;transform:rotateX(90deg)}
+.ring-a{left:-100px;top:-100px;width:200px;height:200px;border:1px solid rgba(141,180,245,.5)}
+.ring-b{left:-138px;top:-138px;width:276px;height:276px;border:1px dashed rgba(141,180,245,.28)}
+.planet{position:absolute;border-radius:50%}
+.planet-a{left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--sun);box-shadow:0 0 16px rgba(242,182,50,.9)}
+.planet-b{left:50%;top:100%;width:9px;height:9px;margin:-4px 0 0 -4px;background:var(--sky);box-shadow:0 0 12px rgba(141,180,245,.9)}
+.star{position:absolute;left:0;top:0;border-radius:50%}
+.tw{animation:twk 3s ease-in-out infinite alternate}
+.cube{position:absolute;left:-60px;top:-60px;width:120px;height:120px;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,255,255,.22);color:#fff}
+.face .eyebrow{font-size:10px;letter-spacing:.12em}
+.face strong{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1.1}
+.f-front{background:var(--cobalt);transform:translateZ(60px)}
+.f-back{background:var(--ink);transform:rotateY(180deg) translateZ(60px)}
+.f-right{background:var(--ink);transform:rotateY(90deg) translateZ(60px)}
+.f-left{background:var(--cobalt);transform:rotateY(-90deg) translateZ(60px)}
+.f-top{background:var(--sun);color:var(--ink);transform:rotateX(90deg) translateZ(60px)}
+.f-bottom{background:var(--ink);transform:rotateX(-90deg) translateZ(60px)}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:var(--soft);pointer-events:none;transition:opacity 400ms ease-out}
+.hint.hidden{opacity:0}
+
+/* Bande de repères */
+.facts{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.1)}
+.facts .wrap{display:flex;flex-wrap:wrap;gap:28px 40px;padding-top:36px;padding-bottom:36px}
+.facts div{flex:1 1 200px;min-width:0}
+.facts dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.facts dd{margin-top:4px;font-size:17px}
+
+/* Sections */
+.section-white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-pad{padding-top:72px;padding-bottom:72px}
+.stack{display:flex;flex-direction:column;gap:40px}
+.section-intro{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.section-intro p{color:var(--muted);font-size:17px}
+
+/* Cartes à retourner */
+.cards{display:flex;flex-wrap:wrap;gap:24px}
+.card-cell{flex:1 1 300px;min-width:0}
+.flip-btn{display:block;width:100%;height:340px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:1300px}
+.flipper{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.23,1,.32,1)}
+.flip-btn.is-flipped .flipper{transform:rotateY(180deg)}
+.flip-btn:active .flipper{scale:.985}
+.side{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.side-front{background:var(--ground);border:1px solid var(--line)}
+.side-front .eyebrow{color:var(--cobalt)}
+.side-back{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+.side-back .eyebrow{color:var(--sun)}
+.card-title{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:26px;line-height:1.15}
+.card-text{color:var(--muted)}
+.card-more{position:absolute;left:28px;bottom:22px;font-size:14px;font-weight:600}
+.side-front .card-more{color:var(--cobalt)}
+.side-back .card-more{color:var(--soft)}
+.deliverables{display:flex;flex-direction:column;gap:10px}
+.deliverables span{display:block;padding-top:10px;border-top:1px solid #2A4058}
+
+/* Parcours */
+.timeline-layout{display:flex;flex-wrap:wrap;gap:32px 64px}
+.timeline-title{flex:1 1 260px;min-width:0}
+.timeline{flex:2 1 460px;min-width:0;display:flex;flex-direction:column;border-bottom:1px solid #C3CFDA}
+.row{display:flex;flex-wrap:wrap;gap:6px 32px;padding:24px 0;border-top:1px solid #C3CFDA}
+.row time{flex:0 0 150px;font-weight:600;color:var(--cobalt)}
+.row div{flex:1 1 280px;min-width:0}
+.row h3{font-size:19px;font-weight:600}
+.row p{margin-top:4px;color:var(--muted)}
+
+/* Compétences */
+.skills-layout{display:flex;flex-wrap:wrap;gap:40px 64px}
+.skills-col{flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.langs-col{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.skills-col h3,.langs-col h3{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chip{display:inline-block;padding:10px 16px;background:#DCE7F7;color:var(--ink);border-radius:999px;font-weight:500;font-size:15px;transition:background-color 160ms ease-out,transform 160ms ease-out}
+.langs{margin:0;padding:0;list-style:none;border-bottom:1px solid #C3CFDA}
+.langs li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #C3CFDA}
+.langs b{font-weight:600}
+.langs span{color:var(--muted)}
+
+/* Contact */
+.contact{background:radial-gradient(ellipse 50% 90% at 88% 10%,rgba(21,83,182,.45),rgba(21,83,182,0) 70%),linear-gradient(180deg,var(--navy) 0%,var(--night) 100%);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-top:72px;padding-bottom:72px}
+.contact-text{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.contact-text p{font-size:18px;color:var(--soft);max-width:520px}
+.contact-list{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.contact-list .eyebrow{color:var(--soft)}
+.contact-link{display:inline-block;margin-top:4px;padding:6px 0;color:#fff;font-size:20px;font-weight:600;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--sun),var(--sun)) 0 100% / 0 2px no-repeat;transition:background-size 280ms cubic-bezier(.23,1,.32,1)}
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.1);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+
+@media (min-width:900px){.scene{scale:1.3}}
+@media (max-width:520px){
+  h2{font-size:32px}
+  .section-pad{padding-top:56px;padding-bottom:56px}
+  .stage{height:440px}
+}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .nav-link:hover{color:var(--sun)}
+  .nav-link:hover::after{transform:scaleX(1)}
+  .chip:hover{background:#C9DBF4;transform:translateY(-1px)}
+  .contact-link:hover{background-size:100% 2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.dot::after,.sway,.gspin,.gspin-rev,.tw,.cube,.space::before,.space::after{animation:none}
+  .shoot{display:none}
+  .btn,.nav-link,.nav-link::after,.chip,.contact-link,.rig,.hint{transition:none}
+  .flipper{transition:none}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Visite du Port Center Marseille</h1>
-<p class="sub">BTS Support à l’Action Managériale · 15 questions · 20 points · environ 20 minutes</p>
-<div class="card"><label for="nom" class="q">Nom et prénom</label><input type="text" id="nom" autocomplete="name"></div>
-<div id="res"></div>
-<form id="f" onsubmit="return false"></form>
-<button id="go" type="button">Valider mes réponses</button>
-<p class="sub" id="hint" style="text-align:center;margin-top:10px">Les questions à choix et les associations sont corrigées automatiquement. Pour les réponses écrites, vous comparez avec la réponse attendue et vous vous attribuez vos points.</p>
-</main>
+
+<section class="hero space">
+  <span class="shoot" aria-hidden="true" style="top:16%;left:6%;animation-delay:1.5s"></span>
+  <span class="shoot" aria-hidden="true" style="top:8%;left:46%;animation-delay:5s"></span>
+  <span class="shoot" aria-hidden="true" style="top:30%;left:62%;animation-delay:8s"></span>
+
+  <div class="space-in">
+    <header class="topbar rise">
+      <div class="wrap">
+        <span class="brand">M. Belkadi</span>
+        <nav aria-label="Sections">
+          <a class="nav-link" href="#projets">Projets</a>
+          <a class="nav-link" href="#parcours">Parcours</a>
+          <a class="nav-link" href="#competences">Compétences</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap intro">
+      <div class="intro-text">
+        <p class="eyebrow rise d1">BTS Support à l'Action Managériale · Marseille</p>
+        <h1 class="rise d2">Mohammed Belkadi</h1>
+        <p class="lead rise d3">Étudiant en BTS SAM, je cherche un stage où je pourrai organiser, rédiger et coordonner. Mes cas pratiques portent sur la marque employeur, l'intégration des nouveaux salariés et la gestion de projet.</p>
+        <div class="actions rise d4">
+          <a class="btn btn-primary" href="#contact">Me contacter</a>
+          <a class="btn btn-ghost" href="#projets">Voir mes projets</a>
+        </div>
+      </div>
+
+      <div class="stage rise d3" id="stage" role="img" tabindex="0" aria-label="Galaxie en 3D autour d'un cube : glissez ou utilisez les flèches du clavier pour la faire tourner">
+        <div class="pill"><span class="dot"></span><span>Recherche un stage</span></div>
+        <div class="scene">
+          <div class="rig" id="rig">
+            <div class="sway">
+              <div class="gspin">
+                <div class="disc disc-a"></div>
+                <div class="disc disc-b"></div>
+                <div class="ring ring-a"><span class="planet planet-a"></span></div>
+                <div class="ring ring-b"><span class="planet planet-b"></span></div>
+                <div id="arms" style="transform-style:preserve-3d"></div>
+              </div>
+              <div class="gspin-rev" id="halo"></div>
+              <div class="cube-rig" id="cuberig">
+                <div class="cube">
+                  <div class="face f-front"><span class="eyebrow" style="color:#DCE7F7">Formation</span><strong>BTS SAM</strong></div>
+                  <div class="face f-back"><span class="eyebrow" style="color:#B7C6D6">Animation</span><strong>BAFA complet</strong></div>
+                  <div class="face f-right"><span class="eyebrow" style="color:#B7C6D6">Baccalauréat</span><strong>STMG 2026</strong></div>
+                  <div class="face f-left"><span class="eyebrow" style="color:#DCE7F7">Numérique</span><strong>Pix Indépendant 2</strong></div>
+                  <div class="face f-top"><span class="eyebrow">Ville</span><strong>Marseille</strong></div>
+                  <div class="face f-bottom"><span class="eyebrow" style="color:#B7C6D6">Objectif</span><strong>Un stage</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hint" id="hint">Glissez pour faire tourner la galaxie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Repères">
+  <dl class="wrap">
+    <div><dt>Formation</dt><dd>BTS Support à l'Action Managériale</dd></div>
+    <div><dt>Baccalauréat</dt><dd>STMG, juillet 2026, Lycée Montgrand</dd></div>
+    <div><dt>Animation</dt><dd>BAFA complet</dd></div>
+    <div><dt>Numérique</dt><dd>Certification Pix, niveau Indépendant 2</dd></div>
+  </dl>
+</section>
+
+<section id="projets" class="section-white">
+  <div class="wrap section-pad stack">
+    <div class="section-intro">
+      <h2>Projets de BTS</h2>
+      <p>Trois cas travaillés en cours. Touchez une carte pour la retourner et voir les livrables.</p>
+    </div>
+    <div class="cards">
+
+      <div class="card-cell">
+        <button class="flip-btn" type="button" aria-pressed="false" aria-label="Retourner la carte NATURA'LOISIRS">
+          <span class="flipper">
+            <span class="side side-front">
+              <span class="eyebrow">Bloc 3 · Marque employeur</span>
+              <span class="card-title">NATURA'LOISIRS</span>
+              <span class="card-text">Outils de communication RH pour rendre l'entreprise plus attractive.</span>
+              <span class="card-more">Retourner pour voir les livrables</span>
+            </span>
+            <span class="side side-back">
+              <span class="eyebrow">Outils réalisés</span>
+              <span class="deliverables">
+                <span>Arborescence d'un site web</span>
+                <span>Fiche de poste de Community Manager</span>
+                <span>Newsletter RH</span>
+              </span>
+              <span class="card-more">Retourner à la présentation</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="card-cell">
+        <button class="flip-btn" type="button" aria-pressed="false" aria-label="Retourner la carte MOOV'">
+          <span class="flipper">
+            <span class="side side-front">
+              <span class="eyebrow">Intégration des nouveaux personnels</span>
+              <span class="card-title">MOOV'</span>
+              <span class="card-text">Étude de cas sur le parcours d'intégration des nouveaux salariés et sur le rôle du responsable des ressources humaines.</span>
+              <span class="card-more">Retourner pour voir les livrables</span>
+            </span>
+            <span class="side side-back">
+              <span class="eyebrow">Travail réalisé</span>
+              <span class="deliverables">
+                <span>Chapitre 3 : participer à l'intégration des nouveaux personnels</span>
+                <span>Réponses aux questions d'analyse du cas</span>
+              </span>
+              <span class="card-more">Retourner à la présentation</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="card-cell">
+        <button class="flip-btn" type="button" aria-pressed="false" aria-label="Retourner la carte Novalia Conseil">
+          <span class="flipper">
+            <span class="side side-front">
+              <span class="eyebrow">Gestion de projet</span>
+              <span class="card-title">Novalia Conseil</span>
+              <span class="card-text">Organisation d'une journée d'intégration prévue le 20 novembre 2026.</span>
+              <span class="card-more">Retourner pour voir les livrables</span>
+            </span>
+            <span class="side side-back">
+              <span class="eyebrow">Livrables</span>
+              <span class="deliverables">
+                <span>Programme prévisionnel</span>
+                <span>Budget</span>
+                <span>Logistique</span>
+              </span>
+              <span class="card-more">Retourner à la présentation</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap section-pad timeline-layout">
+    <div class="timeline-title"><h2>Parcours</h2></div>
+    <div class="timeline">
+      <div class="row"><time>2026, en cours</time><div><h3>BTS Support à l'Action Managériale</h3><p>Marseille</p></div></div>
+      <div class="row"><time>Juillet 2026</time><div><h3>Baccalauréat technologique STMG</h3><p>Lycée Montgrand, Marseille</p></div></div>
+      <div class="row"><time>Avril 2024</time><div><h3>Vendeur, Jacqueline Mode</h3><p>Stage en boutique à Marseille : contact avec la clientèle et vente.</p></div></div>
+      <div class="row"><time>Janvier 2023</time><div><h3>Service succession, La Banque Postale</h3><p>Stage à Marseille.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="competences" class="section-white">
+  <div class="wrap section-pad stack">
+    <h2>Compétences et langues</h2>
+    <div class="skills-layout">
+      <div class="skills-col">
+        <h3>Ce que je sais faire</h3>
+        <ul class="chips">
+          <li class="chip">Gestion de projet</li>
+          <li class="chip">Communication RH</li>
+          <li class="chip">Rédaction professionnelle</li>
+          <li class="chip">Accueil et relation client</li>
+          <li class="chip">Animation de groupes (BAFA)</li>
+          <li class="chip">Outils numériques (Pix)</li>
+        </ul>
+      </div>
+      <div class="langs-col">
+        <h3>Langues</h3>
+        <ul class="langs">
+          <li><b>Français</b><span>Langue maternelle</span></li>
+          <li><b>Anglais</b><span>Bilingue</span></li>
+          <li><b>Arabe</b><span>Conversationnel</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact space">
+  <div class="space-in wrap" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-top:72px;padding-bottom:72px">
+    <div class="contact-text">
+      <h2>Un stage à me proposer ?</h2>
+      <p>Je réponds volontiers par e-mail ou par téléphone, pour parler de vos missions et de mes disponibilités.</p>
+    </div>
+    <div class="contact-list">
+      <div>
+        <p class="eyebrow">E-mail</p>
+        <a class="contact-link" href="mailto:belkadimohammed03@gmail.com">belkadimohammed03@gmail.com</a>
+      </div>
+      <div>
+        <p class="eyebrow">Téléphone</p>
+        <a class="contact-link" href="tel:+33753513129">07 53 51 31 29</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Mohammed Belkadi · BTS SAM · Marseille</span>
+    <span>Portfolio 2026</span>
+  </div>
+</footer>
+
 <script>
-/* ============ ENDPOINT GOOGLE APPS SCRIPT ============ */
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbyH3I6HFmlaW--xzaosgpP5IQNXDs5AAw_Z9DbJLHoazUSco1Du309bWauOG5GeO9FK/exec";
-/* ==================================================== */
-
-const Q=[
-{part:"Partie 1 : Le lieu et l’organisation de la visite"},
-{t:"qcm",pts:1,q:"Dans quel bâtiment le Port Center est-il installé ?",o:["Le Silo d’Arenc","La gare maritime de la Major","Le Palais du Pharo","Le J4 du Mucem"],a:1,exp:"La gare maritime de la Major (24 bd Jacques Saadé)."},
-{t:"qcm",pts:1,q:"Quel type de structure est le Port Center ?",o:["Un musée d’art","Un terminal de croisière","Un centre d’interprétation","Une capitainerie"],a:2,exp:"Un centre d’interprétation."},
-{t:"vf",pts:1,q:"Vrai ou faux : le Port Center a été inauguré en octobre 2024.",a:"v",exp:"Vrai."},
-{t:"open",pts:1,q:"Citez trois des partenaires à l’origine du projet.",exp:"Trois parmi : Métropole Aix-Marseille-Provence, Ville de Marseille, port de Marseille Fos, l’État, la Région Sud, organisations professionnelles."},
-{t:"open",pts:1,q:"Quelle est la durée de la visite guidée, et à qui s’adresse-t-elle ?",exp:"1 h 30, tous publics."},
-{part:"Partie 2 : Les contenus de la visite"},
-{t:"open",pts:1,q:"Citez trois supports ou outils utilisés pendant la visite pour comprendre le monde portuaire.",exp:"Trois parmi : vidéos immersives, réalité virtuelle, vues aériennes, expositions, tablettes interactives, ateliers."},
-{t:"qcm",pts:1,q:"À partir de quel siècle le parcours retrace-t-il l’évolution du port ?",o:["XVIe siècle","XVIIIe siècle","XIXe siècle","XXe siècle"],a:2,exp:"XIXe siècle."},
-{t:"open",pts:2,q:"Citez deux engagements environnementaux du port présentés pendant la visite.",exp:"Deux parmi : électrification des quais, énergies renouvelables, excellence environnementale, économie circulaire."},
-{t:"cls",pts:1,q:"Le port de Marseille Fos est « polyvalent et multi-filières ». Classez chaque trafic.",items:["Conteneurs","Vracs liquides","Roulier et voitures","Vracs solides"],opts:["Marchandises diverses","Vracs"],ans:[0,1,0,1],exp:"Marchandises diverses : conteneurs, roulier et voitures. Vracs : vracs liquides, vracs solides."},
-{t:"open",pts:1,q:"Vers quelles destinations le port propose-t-il des lignes régulières de passagers ?",exp:"Corse, Algérie, Tunisie, Maroc."},
-{part:"Partie 3 : Chiffres clés et port de Fos"},
-{t:"fill",pts:1,q:"Complétez : Marseille est le … port de croisière de France et le … de Méditerranée.",exp:"Premier port de croisière de France et 4e de Méditerranée."},
-{t:"qcm",pts:1,q:"Combien de croisiéristes le port a-t-il accueillis en 2025 ?",o:["Environ 500 000","Plus de 1,2 million","Plus de 2,6 millions","Plus de 5 millions"],a:2,exp:"Plus de 2,6 millions."},
-{t:"open",pts:1,q:"Le bassin Ouest du port se situe à Fos-sur-Mer. Citez deux grandes fonctions de ce site.",exp:"Deux parmi : industrie, logistique, grands flux intercontinentaux (conteneurs, vracs), énergie (produits pétroliers et chimiques, gaz naturel liquéfié)."},
-{t:"mat",pts:2,q:"Associez chaque entreprise de la zone industrialo-portuaire de Fos à son activité.",items:["ArcelorMittal","Elengy (Fos Tonkin et Fos Cavaou)","Esso (groupe ExxonMobil)","Club Fos Logistique (zone Distriport)"],opts:["Sidérurgie (acier)","Terminaux méthaniers (GNL)","Pétrole (raffinage, pétrochimie)","Logistique et entreposage"],ans:[0,1,2,3],exp:"ArcelorMittal : sidérurgie ; Elengy : terminaux méthaniers ; Esso : pétrole ; Club Fos Logistique : logistique."},
-{part:"Partie 4 : Question de synthèse"},
-{t:"open",pts:4,q:"Votre entreprise organise une visite du Port Center pour un groupe de 20 personnes. Rédigez les informations pratiques à communiquer : lieu de rendez-vous, accès en transports, durée, réservation et un intérêt de la visite.",big:1,exp:"Rendez-vous au 24 bd Jacques Saadé, 13002 Marseille ; accès métro ligne 2 (Joliette), tram T2/T3 (Joliette), bus 49, 82, 82s, 60 ou 35, ou voiture par l’A55 (sortie Joliette) ; durée 1 h 30 ; réservation via l’Office de Tourisme (gratuit le samedi) ou par mail à portcenter@marseille-port.fr pour un groupe ; un intérêt (histoire du port, enjeux environnementaux, métiers…)."}
-];
-
-const f=document.getElementById('f');let n=0;const idx=[];const earned={};
-const sel=(id,opts)=>`<select id="${id}"><option value="">Choisir…</option>${opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select>`;
-Q.forEach((q,i)=>{
- if(q.part){f.insertAdjacentHTML('beforeend',`<h2>${q.part}</h2>`);return}
- n++;q.n=n;idx.push(i);let b='';
- if(q.t==='qcm')b=q.o.map((o,k)=>`<label class="o"><input type="radio" name="q${i}" value="${k}">${o}</label>`).join('');
- if(q.t==='vf')b=`<label class="o"><input type="radio" name="q${i}" value="v">Vrai</label><label class="o"><input type="radio" name="q${i}" value="f">Faux</label>`;
- if(q.t==='open')b=`<textarea id="q${i}" ${q.big?'style="min-height:150px"':''}></textarea>`;
- if(q.t==='fill')b=`<div class="row"><span>Marseille est le</span><input type="text" id="q${i}_0" placeholder="…"></div><div class="row"><span>port de croisière de France et le</span><input type="text" id="q${i}_1" placeholder="…"></div><div class="row"><span>de Méditerranée</span></div>`;
- if(q.t==='cls'||q.t==='mat')b=q.items.map((it,k)=>`<div class="row"><span>${it}</span>${sel(`q${i}_${k}`,q.opts)}</div>`).join('');
- f.insertAdjacentHTML('beforeend',`<div class="card" id="c${i}"><p class="q">${q.n}. ${q.q} <small>(${q.pts} pt${q.pts>1?'s':''})</small></p>${b}<div id="fb${i}"></div></div>`);
-});
-const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-let currentCode='';
-
-function check(){
- const nom=document.getElementById('nom').value.trim();
- Q.forEach((q,i)=>{
-  if(!q.t)return;let e=null;
-  if(q.t==='qcm'||q.t==='vf'){const r=document.querySelector(`input[name=q${i}]:checked`);const v=r&&(q.t==='qcm'?+r.value:r.value);e=(r&&v===q.a)?q.pts:0}
-  if(q.t==='fill'){const a=norm(document.getElementById(`q${i}_0`).value),c=norm(document.getElementById(`q${i}_1`).value);e=(/^(1|1er|1ere|premier|premiere)$/.test(a)&&/^(4|4e|4eme|quatrieme)$/.test(c))?1:0}
-  if(q.t==='cls'||q.t==='mat'){let ok=0;q.ans.forEach((a,k)=>{if(document.getElementById(`q${i}_${k}`).value===String(a))ok++});e=q.t==='cls'?(ok===q.ans.length?q.pts:0):ok*0.5}
-  const fb=document.getElementById('fb'+i);
-  if(q.t==='open'){const mine=document.getElementById('q'+i).value.trim()||'(pas de réponse)';const st=[];for(let p=0;p<=q.pts;p+=0.5)st.push(`<option value="${p}">${p}</option>`);fb.innerHTML=`<div class="fb self"><b>Votre réponse</b>${mine.replace(/</g,'&lt;')}</div><div class="fb ok"><b>Réponse attendue</b>${q.exp}</div><div class="row"><span>Mes points (sur ${q.pts})</span><select id="s${i}" style="max-width:110px">${st.join('')}</select></div>`;earned[i]=0;document.getElementById('s'+i).onchange=e2=>{earned[i]=+e2.target.value;total()};}
-  else{earned[i]=e;const full=e===q.pts;fb.innerHTML=`<div class="fb ${full?'ok':'ko'}"><b>${full?'Correct':(e>0?'Partiellement correct ('+e+' pt)':'Incorrect')}</b>${full?'':'Réponse attendue : '+q.exp}</div>`;}
- });
- f.querySelectorAll('input,textarea,select').forEach(x=>{if(!x.id.startsWith('s'))x.disabled=true});
- document.getElementById('nom').disabled=true;
- document.getElementById('go').style.display='none';
- document.getElementById('hint').style.display='none';
- window.NOM=nom||'(nom non renseigné)';
- document.getElementById('res').innerHTML=`
- <div class="card">
-  <p class="sub" style="margin:0">Votre score</p>
-  <p class="score"><span id="sc">0</span> / 20</p>
-  <div class="bar"><i id="br"></i></div>
-  <p class="sub">Descendez pour lire les corrections. Pour les questions écrites, attribuez-vous vos points : le score se met à jour.</p>
-  <textarea id="sum" readonly style="min-height:110px;font-size:.85rem"></textarea>
- </div>
- <div class="card">
-  <p class="q">📤 Envoyer mes réponses</p>
-  <p class="sub">Cliquez une seule fois. Votre relevé sera transmis automatiquement à l'enseignante.</p>
-  <button type="button" id="snd">📨 Envoyer à Mme Moulin</button>
-  <p class="sub" id="sndMsg" style="margin-top:12px;display:none;color:var(--ok);font-weight:600;"></p>
- </div>
- <button type="button" class="sec" id="rs">↻ Recommencer</button>`;
- document.getElementById('rs').onclick=()=>location.reload();
-
- if(ENDPOINT){
-  if(!document.getElementById('hidden_iframe')){
-   const ifr=document.createElement('iframe');
-   ifr.name='hidden_iframe';ifr.id='hidden_iframe';ifr.style.display='none';
-   document.body.appendChild(ifr);
+(function () {
+  // Ciel : étoiles en spirale et halo, générés une seule fois
+  var seed = 11;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var cols = ["#FFFFFF", "#FFFFFF", "#DCE7F7", "#9CC0FF", "#9CC0FF", "#F2B632"];
+  function pick(a) { return a[Math.floor(rnd() * a.length)]; }
+  function star(x, y, z, s, c, tw) {
+    var el = document.createElement("span");
+    el.className = "star" + (tw ? " tw" : "");
+    el.style.cssText = "transform:translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px);width:" + s.toFixed(1) + "px;height:" + s.toFixed(1) + "px;margin:" + (-s / 2).toFixed(1) + "px 0 0 " + (-s / 2).toFixed(1) + "px;background:" + c + ";" + (s > 2.8 ? "box-shadow:0 0 6px " + c + ";" : "") + (tw ? "animation-delay:" + (rnd() * 3).toFixed(2) + "s;" : "");
+    return el;
   }
-  document.getElementById('snd').onclick=()=>{
-   const btn=document.getElementById('snd');
-   btn.textContent='Envoi…';btn.disabled=true;
-   const frm=document.createElement('form');
-   frm.method='POST';frm.action=ENDPOINT;frm.target='hidden_iframe';frm.style.display='none';
-   const inp=document.createElement('input');inp.type='hidden';inp.name='data';inp.value=currentCode;
-   frm.appendChild(inp);document.body.appendChild(frm);frm.submit();document.body.removeChild(frm);
-   setTimeout(()=>{
-    btn.textContent='✅ Envoyé';
-    const m=document.getElementById('sndMsg');
-    m.style.display='block';
-    m.textContent='Votre relevé a bien été transmis à Mme Moulin.';
-   },1500);
-  };
- } else {
-  document.getElementById('snd').disabled=true;
-  document.getElementById('snd').textContent='⚠️ Envoi non configuré';
- }
- total();
- document.getElementById('res').scrollIntoView({behavior:'smooth'});
-}
+  var arms = document.getElementById("arms");
+  var halo = document.getElementById("halo");
+  var i, f, t, r, theta, y, u, phi, R, q;
+  f = document.createDocumentFragment();
+  for (i = 0; i < 190; i++) {
+    t = Math.pow(rnd(), 0.85);
+    r = 84 + t * 56;
+    theta = (i % 3) * 2.0944 + t * 3.4 + (rnd() - 0.5) * 0.6;
+    y = (rnd() - 0.5) * 14 * (1 - t * 0.5);
+    f.appendChild(star(r * Math.cos(theta), y, r * Math.sin(theta), 1.4 + rnd() * 2.4, pick(cols), rnd() > 0.55));
+  }
+  arms.appendChild(f);
+  f = document.createDocumentFragment();
+  for (i = 0; i < 70; i++) {
+    u = rnd() * 2 - 1;
+    phi = rnd() * 6.2832;
+    R = 96 + rnd() * 44;
+    q = Math.sqrt(1 - u * u);
+    f.appendChild(star(R * q * Math.cos(phi), R * u * 0.5, R * q * Math.sin(phi), 1.2 + rnd() * 1.6, pick(cols), rnd() > 0.5));
+  }
+  halo.appendChild(f);
 
-function total(){
- let s=0;const L=[];
- idx.forEach(i=>{const q=Q[i],e=earned[i]||0;s+=e;L.push(`Q${q.n} : ${e}/${q.pts}`)});
- document.getElementById('sc').textContent=s;
- document.getElementById('br').style.width=(s/20*100)+'%';
- document.getElementById('sum').value=`Port Center Marseille – ${window.NOM}\nScore : ${s} / 20\n${L.join(' | ')}`;
- const reps=idx.map(i=>{const q=Q[i];let rep='';
-  if(q.t==='qcm'){const r=document.querySelector(`input[name=q${i}]:checked`);rep=r?q.o[+r.value]:'';}
-  else if(q.t==='vf'){const r=document.querySelector(`input[name=q${i}]:checked`);rep=r?(r.value==='v'?'Vrai':'Faux'):'';}
-  else if(q.t==='open'){rep=(document.getElementById('q'+i).value||'').trim();}
-  else if(q.t==='fill'){rep=[0,1].map(k=>(document.getElementById(`q${i}_${k}`).value||'').trim()).join(' / ');}
-  else if(q.t==='cls'||q.t==='mat'){rep=q.items.map((it,k)=>{const el=document.getElementById(`q${i}_${k}`);return it+' = '+(el.value===''?'—':q.opts[+el.value]);}).join(' | ');}
-  return{n:q.n,pts:q.pts,obtu:earned[i]||0,rep};
- });
- const rec={v:1,nom:(document.getElementById('nom').value||'').trim()||'(sans nom)',date:new Date().toISOString(),score:s,reps};
- const json=JSON.stringify(rec);
- const bytes=new TextEncoder().encode(json);
- let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
- currentCode=btoa(bin);
-}
+  // Glisser (souris ou doigt) ou flèches du clavier pour faire tourner la galaxie
+  var stage = document.getElementById("stage");
+  var rig = document.getElementById("rig");
+  var cubeRig = document.getElementById("cuberig");
+  var hint = document.getElementById("hint");
+  var ex = -62, az = 0, drag = null;
 
-document.getElementById('go').onclick=()=>{
- const miss=Q.filter((q,i)=>q.t&&((q.t==='qcm'||q.t==='vf')?!document.querySelector(`input[name=q${i}]:checked`):q.t==='open'?!document.getElementById('q'+i).value.trim():false)).length;
- if(miss&&!confirm(`Il reste ${miss} question(s) sans réponse. Valider quand même ?`))return;
- check();
-};
+  function apply() {
+    rig.style.transform = "rotateX(" + ex.toFixed(1) + "deg) rotateY(" + az.toFixed(1) + "deg)";
+    cubeRig.style.transform = "rotateY(" + (-az).toFixed(1) + "deg) rotateX(" + (-ex).toFixed(1) + "deg) rotateY(" + (az * 1.6).toFixed(1) + "deg)";
+  }
+  function clampEx(v) { return Math.max(-86, Math.min(-8, v)); }
+  function hideHint() { hint.classList.add("hidden"); }
+
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, az: az, ex: ex };
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    stage.classList.add("dragging");
+    hideHint();
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    az = drag.az + (e.clientX - drag.x) * 0.45;
+    ex = clampEx(drag.ex + (e.clientY - drag.y) * 0.3);
+    apply();
+  });
+  function end() { drag = null; stage.classList.remove("dragging"); }
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  stage.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowLeft") az -= 12;
+    else if (k === "ArrowRight") az += 12;
+    else if (k === "ArrowUp") ex = clampEx(ex - 8);
+    else if (k === "ArrowDown") ex = clampEx(ex + 8);
+    else return;
+    e.preventDefault();
+    hideHint();
+    apply();
+  });
+
+  // Cartes de projets à retourner
+  var btns = document.querySelectorAll(".flip-btn");
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener("click", function () {
+      var on = b.classList.toggle("is-flipped");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+})();
 </script>
 </body>
 </html>
